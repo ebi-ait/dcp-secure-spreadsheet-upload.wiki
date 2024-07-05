@@ -46,5 +46,6 @@ After editing, wranglers manually trigger the [dcp-secure-spreadsheet-upload-aut
 
 Manually trigger the Lambda function with the following command:
 ```bash
-aws lambda invoke --function-name dcp-secure-spreadsheet-upload-auth --payload '{"folder_name": "example_folder", "file_name": "minimum_test.xlsx"}' response.json
+aws lambda invoke --function-name dcp-secure-spreadsheet-upload-auth --payload '{"folder_name": "example_folder_uuid", "file_name": "example_spreadsheet_filename.xlsx"}' response.json
 
+Inspect the response by using e.g. `cat response.json`.
