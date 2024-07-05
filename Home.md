@@ -46,7 +46,7 @@ To mount the S3 bucket in AWS Workspaces:
 After editing, wranglers manually trigger the [dcp-secure-spreadsheet-upload-auth](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/dcp-secure-spreadsheet-upload-auth?tab=image) Lambda function to upload the final spreadsheet to ingest.
 
 - **Input Parameters**:
-  - `folder_name`: The name of the folder (UUID) in the `hca-util-upload-area` S3 bucket containing the spreadsheet.
+  - `folder_name`: The name of the folder of the upload area (UUID) in the `hca-util-upload-area` S3 bucket containing the spreadsheet. No need to provide the S3 bucket name, only the folder name, as the Lambda is setup with `hca-util-upload-area` as the root directory.
   - `file_name`: The name of the spreadsheet file to be uploaded to ingest.
 
 ### Sample Function Invocation
