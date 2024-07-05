@@ -22,6 +22,13 @@ When a new spreadsheet is uploaded to the S3 bucket, the  function
 
 Wranglers access the uploaded spreadsheets through AWS Workspaces for review and editing. The S3 bucket is mounted to the Workspaces VM, allowing direct access to the files.
 
+### Setting Up the AWS Workspaces VM
+If this is your first time using the VM, follow these steps, otherwise proceed to the next section:
+1. **Create an AWS Account**: Sign up for an AWS Workspaces account if you don't already have one. If you don't have the required permissions, ask someone with admin rights on AWS to do it for you.
+2. **Account Confirmation**: Confirm your account through the email sent by AWS.
+3. **Install AWS Workspaces Client**: Download and install the AWS Workspaces client from the link included in the email.
+4. **Login**: Use the provided password and your login details to access the Workspaces VM.
+
 ### Mounting S3 Bucket in AWS Workspaces
 
 To mount the S3 bucket in AWS Workspaces:
