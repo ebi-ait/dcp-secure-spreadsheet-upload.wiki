@@ -34,7 +34,7 @@ To mount the S3 bucket in AWS Workspaces:
 3. Open the LibreOffice application and navigate to the mounted directory to access the spreadsheet file.
 4. Edit and save the spreadsheet as needed.
 
-## 4. Manual Trigger of `dcp-secure-spreadsheet-upload-auth` Lambda
+## 4. Manual Trigger of Upload to Ingest
 
 After editing, wranglers manually trigger the [dcp-secure-spreadsheet-upload-auth](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/dcp-secure-spreadsheet-upload-auth?tab=image) Lambda function to upload the final spreadsheet to ingest.
 
