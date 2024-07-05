@@ -30,7 +30,7 @@ If this is your first time using the VM, follow these steps, otherwise proceed t
 4. **Login**: Use the provided password and your login details to access the Workspaces VM.
 
 ### Steps to Create a Folder and Mount the S3 Bucket Folder
-1. Open the terminal in your AWS Workspace and create a directory in your home directory where the S3 bucket folder will be mounted.
+1. Open the terminal in your AWS Workspace and create a directory in your home directory where the S3 bucket folder will be mounted. You may need to apply `sudo` rights to perform any of the following tasks.
 ```bash
 mkdir -p ~/s3-mount-point
 ```
