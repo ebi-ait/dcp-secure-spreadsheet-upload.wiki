@@ -64,17 +64,12 @@ Replace example_folder with the actual folder name you want to mount from the S3
 Ensure you have the necessary IAM permissions to access the S3 bucket and use s3fs.
 Unmount the S3 bucket folder after use to prevent unauthorized access and ensure security.
 
-### Mounting S3 Bucket in AWS Workspaces
+### Editing the Spreadsheet File
 
 To mount the S3 bucket in AWS Workspaces:
 
-1. Open AWS Workspaces and connect to the VM.
-2. Use the following command to mount the bucket:
-   ```bash
-   sudo s3fs hca-util-upload-area:/<folder-uuid>/ /mnt/hca-util-upload-area/<folder-uuid> -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
-   ```
-3. Open the LibreOffice application and navigate to the mounted directory to access the spreadsheet file.
-4. Edit and save the spreadsheet as needed.
+1. Open the `LibreOffice` application and navigate to the mounted directory to access the spreadsheet file.
+2. Edit and save the spreadsheet as needed.
 
 ## Manual Trigger of Upload to Ingest
 
