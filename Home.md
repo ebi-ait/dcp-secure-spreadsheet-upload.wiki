@@ -29,6 +29,41 @@ If this is your first time using the VM, follow these steps, otherwise proceed t
 3. **Install AWS Workspaces Client**: Download and install the AWS Workspaces client from the link included in the email.
 4. **Login**: Use the provided password and your login details to access the Workspaces VM.
 
+### Steps to Create a Folder and Mount the S3 Bucket Folder
+1. Open the terminal in your AWS Workspace and create a directory in your home directory where the S3 bucket folder will be mounted.
+```bash
+mkdir -p ~/s3-mount-point
+```
+
+2. Install s3fs (if not already installed):
+
+```bash
+sudo apt-get update
+sudo apt-get install s3fs
+```
+
+3. Create a password file that s3fs will use to authenticate with AWS. This file should contain your AWS Access Key ID and Secret Access Key.
+```bash
+echo "AWS_ACCESS_KEY_ID:AWS_SECRET_ACCESS_KEY" > ~/.passwd-s3fs
+chmod 600 ~/.passwd-s3fs
+```
+
+4. Mount the specific folder in your S3 bucket to the directory you created. Replace <folder_name> with the name of the folder you want to mount.
+```bash
+s3fs hca-util-upload-area:/<folder_name> ~/s3-mount-point -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
+```
+
+5. **Unmount the Folder**: when you are done working with the mounted folder, unmount it to ensure safety and security.
+```bash
+fusermount -u ~/s3-mount-point
+```
+
+**Important Notes**
+Ensure you replace AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY with your actual AWS credentials.
+Replace example_folder with the actual folder name you want to mount from the S3 bucket.
+Ensure you have the necessary IAM permissions to access the S3 bucket and use s3fs.
+Unmount the S3 bucket folder after use to prevent unauthorized access and ensure security.
+
 ### Mounting S3 Bucket in AWS Workspaces
 
 To mount the S3 bucket in AWS Workspaces:
