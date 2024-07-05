@@ -4,21 +4,21 @@ This guide describes the workflow for secure spreadsheet submissions, intermedia
 
 ## Workflow Overview
 
-1. **Data Submission from Contributors**: Data contributors upload their spreadsheets to a designated upload area inside the `hca-util-upload-area` S3 bucket.
-2. **Upload Notification**: Upon upload, an S3 event triggers a Lambda function that sends a notification indicating the new upload.
-3. **Intermediate Editing through AWS Workspaces**: Wranglers access the uploaded spreadsheets through AWS Workspaces for review and editing.
-4. **Manual Trigger of Upload to Ingest**: After editing, wranglers manually trigger the Lambda function to upload the final spreadsheet to ingest. A notification is sent to confirm the upload.
+- [Data Submission from Contributors](#data-submission-from-contributors)
+- [Upload Notification](#upload-notification)
+- [Intermediate Editing through AWS Workspaces](#intermediate-editing-through-aws-workspaces)
+- [Manual Trigger of Upload to Ingest](#manual-trigger-of-upload-to-ingest)
 
-## 1. Data Submission from Contributors
+## Data Submission from Contributors
 
 Data contributors upload their spreadsheets to the designated upload area of the S3 bucket using `hca-util`, tagged with the **Project UUID**.
 
-## 2. Upload Notification
+## Upload Notification
 
 When a new spreadsheet is uploaded to the S3 bucket, the  function 
 [notify-spreadsheet-upload-function](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/notify-spreadsheet-upload-function?tab=code) is triggered. This function sends a notification with details about the uploaded file.
 
-## 3. Intermediate Editing through AWS Workspaces
+## Intermediate Editing through AWS Workspaces
 
 Wranglers access the uploaded spreadsheets through AWS Workspaces for review and editing. The S3 bucket is mounted to the Workspaces VM, allowing direct access to the files.
 
@@ -34,7 +34,7 @@ To mount the S3 bucket in AWS Workspaces:
 3. Open the LibreOffice application and navigate to the mounted directory to access the spreadsheet file.
 4. Edit and save the spreadsheet as needed.
 
-## 4. Manual Trigger of Upload to Ingest
+## Manual Trigger of Upload to Ingest
 
 After editing, wranglers manually trigger the [dcp-secure-spreadsheet-upload-auth](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/dcp-secure-spreadsheet-upload-auth?tab=image) Lambda function to upload the final spreadsheet to ingest.
 
