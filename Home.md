@@ -53,7 +53,7 @@ chmod 600 ~/.passwd-s3fs
 sudo s3fs hca-util-upload-area:/<folder_name> ~/s3-mount-point -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
 ```
 
-5. **Unmount the Folder**: <u>when you are done working with the mounted folder<u>, unmount it to ensure safety and security.
+5. **Unmount the Folder**: !!<u>when you are done working with the mounted folder<u>, unmount it to ensure safety and security.!!
 ```bash
 sudo umount ~/s3-mount-point
 ```
@@ -68,6 +68,7 @@ Unmount the S3 bucket folder after use to prevent unauthorised access and ensure
 
 1. Open the `LibreOffice` application and navigate to the mounted directory to access the spreadsheet file.
 2. Edit and save the spreadsheet as needed.
+3. Unmount the mounted folder, if you are done with editing the file. See previous step.
 
 ## Manual Trigger of Upload to Ingest
 
