@@ -53,7 +53,7 @@ chmod 600 ~/.passwd-s3fs
 sudo s3fs hca-util-upload-area:/<folder_name> ~/s3-mount-point -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
 ```
 
-5. **Unmount the Folder**: when you are done working with the mounted folder, unmount it to ensure safety and security.
+5. **Unmount the Folder**: <u>when you are done working with the mounted folder<u>, unmount it to ensure safety and security.
 ```bash
 sudo umount ~/s3-mount-point
 ```
