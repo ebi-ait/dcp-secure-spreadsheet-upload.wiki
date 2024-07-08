@@ -50,12 +50,12 @@ chmod 600 ~/.passwd-s3fs
 
 4. Mount the specific folder in your S3 bucket to the directory you created. Replace <folder_name> with the name of the folder you want to mount.
 ```bash
-s3fs hca-util-upload-area:/<folder_name> ~/s3-mount-point -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
+sudo s3fs hca-util-upload-area:/<folder_name> ~/s3-mount-point -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
 ```
 
 5. **Unmount the Folder**: when you are done working with the mounted folder, unmount it to ensure safety and security.
 ```bash
-fusermount -u ~/s3-mount-point
+sudo umount ~/s3-mount-point
 ```
 
 **Important Notes**
