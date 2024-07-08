@@ -27,7 +27,7 @@ If this is your first time using the VM, follow these steps, otherwise proceed t
 1. **Create an AWS Account**: Sign up for an AWS Workspaces account if you don't already have one. If you don't have the required permissions, ask someone with admin rights on AWS to do it for you.
 2. **Account Confirmation**: Confirm your account through the email sent by AWS.
 3. **Install AWS Workspaces Client**: Download and install the AWS Workspaces client from the link included in the email.
-4. **Login**: Use the provided password and your login details to access the Workspaces VM.
+4. **Login**: Use the provided password and your login details (username & password) to access the Workspaces VM.
 
 ### Steps to Create a Folder and Mount the S3 Bucket Folder
 1. Open the terminal in your AWS Workspace and create a directory in your home directory where the S3 bucket folder will be mounted. You may need to apply `sudo` rights to perform any of the following tasks.
@@ -62,11 +62,9 @@ fusermount -u ~/s3-mount-point
 Ensure you replace AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY with your actual AWS credentials.
 Replace example_folder with the actual folder name you want to mount from the S3 bucket.
 Ensure you have the necessary IAM permissions to access the S3 bucket and use s3fs.
-Unmount the S3 bucket folder after use to prevent unauthorized access and ensure security.
+Unmount the S3 bucket folder after use to prevent unauthorised access and ensure security.
 
 ### Editing the Spreadsheet File
-
-To mount the S3 bucket in AWS Workspaces:
 
 1. Open the `LibreOffice` application and navigate to the mounted directory to access the spreadsheet file.
 2. Edit and save the spreadsheet as needed.
