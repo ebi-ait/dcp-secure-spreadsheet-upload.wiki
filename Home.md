@@ -42,7 +42,7 @@ sudo apt-get update
 sudo apt-get install s3fs
 ```
 
-3. Create a password file that s3fs will use to authenticate with AWS. This file should contain your AWS Access Key ID and Secret Access Key.
+3. Create a password file that s3fs will use to authenticate with AWS. This file should contain your AWS Access Key ID and Secret Access Key. Use the AWS Access Key ID and Secret Access Key from your `hca-util` profile, which you should already have in your local ~/.aws/config file.
 ```bash
 echo "AWS_ACCESS_KEY_ID:AWS_SECRET_ACCESS_KEY" > ~/.passwd-s3fs
 chmod 600 ~/.passwd-s3fs
