@@ -51,7 +51,7 @@ chmod 600 ~/.passwd-s3fs
 4. Mount the specific folder in your S3 bucket to the directory you created. Replace <folder_name> with the name of the folder you want to mount. 
 
 ```diff 
-- We may need to mount only the specific spreadsheet file that requires editing due to storage limitations. Alternatively, we will need to increase the root or user volume in the VM to accommodate larger folders.
+- We may need to mount only the specific spreadsheet file that requires editing due to storage limitations as well as security concerns. Alternatively, we will need to increase the root or user volume in the VM to accommodate larger folders.
 ```
 
 ```bash
