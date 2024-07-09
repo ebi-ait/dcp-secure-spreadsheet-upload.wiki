@@ -59,8 +59,8 @@ sudo umount ~/s3-mount-point
 ```
 
 **Important Notes**
-Ensure you replace AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY with your actual AWS credentials.
-Replace example_folder with the actual folder name you want to mount from the S3 bucket.
+Ensure you replace `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` with your actual AWS credentials.
+Replace `folder_name` with the actual folder name you want to mount from the S3 bucket.
 Ensure you have the necessary IAM permissions to access the S3 bucket and use s3fs.
 Unmount the S3 bucket folder after use to prevent unauthorised access and ensure security.
 
