@@ -48,7 +48,12 @@ echo "AWS_ACCESS_KEY_ID:AWS_SECRET_ACCESS_KEY" > ~/.passwd-s3fs
 chmod 600 ~/.passwd-s3fs
 ```
 
-4. Mount the specific folder in your S3 bucket to the directory you created. Replace <folder_name> with the name of the folder you want to mount.
+4. Mount the specific folder in your S3 bucket to the directory you created. Replace <folder_name> with the name of the folder you want to mount. 
+
+```diff 
+- We may need to mount only the specific spreadsheet file that requires editing due to storage limitations. Alternatively, we will need to increase the root or user volume in the VM to accommodate larger folders.
+```
+
 ```bash
 sudo s3fs hca-util-upload-area:/<folder_name> ~/s3-mount-point -o passwd_file=~/.passwd-s3fs -o url=https://s3.us-east-1.amazonaws.com -o umask=0022,allow_other,nonempty,uid=$(id -u),gid=$(id -g),use_cache=/tmp
 ```
