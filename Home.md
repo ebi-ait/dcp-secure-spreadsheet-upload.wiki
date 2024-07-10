@@ -42,7 +42,7 @@ sudo apt-get update
 sudo apt-get install s3fs
 ```
 
-3. Create a password file that s3fs will use to authenticate with AWS. This file should contain your AWS Access Key ID and Secret Access Key. Use the AWS Access Key ID and Secret Access Key from your `hca-util` profile, which you should already have in your local ~/.aws/config file.
+3. Create a password file that s3fs will use to authenticate with AWS. This file should contain your AWS Access Key ID and Secret Access Key. Use the AWS Access Key ID and Secret Access Key from your `hca-workspace` profile, which has been already provided to wranglers in a `aws_hca_workspace_credentials.zip` file.
 ```bash
 echo "AWS_ACCESS_KEY_ID:AWS_SECRET_ACCESS_KEY" > ~/.passwd-s3fs
 chmod 600 ~/.passwd-s3fs
@@ -79,11 +79,18 @@ Unmount the S3 bucket folder after use to prevent unauthorised access and ensure
 
 After editing, wranglers manually trigger the [dcp-secure-spreadsheet-upload-auth](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions/dcp-secure-spreadsheet-upload-auth?tab=image) Lambda function to upload the final spreadsheet to ingest.
 
+If not already done, configure the AWS CLI with the `hca-workspace` credentials:
+
+```bash
+aws configure
+```
+Enter the Access Key ID, Secret Access Key, region, and output format when prompted.
+
+### Sample Function Invocation
+
 - **Input Parameters**:
   - `folder_name`: The name of the folder of the upload area (UUID) in the `hca-util-upload-area` S3 bucket containing the spreadsheet. No need to provide the S3 bucket name, only the folder name, as the Lambda is setup with `hca-util-upload-area` as the root directory.
   - `file_name`: The name of the spreadsheet file to be uploaded to ingest.
-
-### Sample Function Invocation
 
 Manually trigger the Lambda function with the following command:
 ```bash
