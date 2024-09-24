@@ -91,10 +91,17 @@ Enter the Access Key ID, Secret Access Key, region, and output format when promp
 - **Input Parameters**:
   - `folder_name`: The name of the folder of the upload area (UUID) in the `hca-util-upload-area` S3 bucket containing the spreadsheet. No need to provide the S3 bucket name, only the folder name, as the Lambda is setup with `hca-util-upload-area` as the root directory.
   - `file_name`: The name of the spreadsheet file to be uploaded to ingest.
+  - `isUpdate` (optional): Boolean flag indicating whether this is an update to an existing submission. Defaults to false if not provided.
+  - `updateProject` (optional): Boolean flag indicating whether to update project information. Defaults to false if not provided.
 
 Manually trigger the Lambda function with the following command:
 ```bash
-aws lambda invoke --function-name dcp-secure-spreadsheet-upload-auth --payload '{"folder_name": "example_folder_uuid", "file_name": "example_spreadsheet_filename.xlsx"}' response.json
+aws lambda invoke --function-name dcp-secure-spreadsheet-upload-auth --payload '{
+  "folder_name": "example_folder_uuid", 
+  "file_name": "example_spreadsheet_filename.xlsx",
+  "isUpdate": false,
+  "updateProject": false
+}' response.json
 ```
 
 Inspect the response by using e.g. `cat response.json`.
